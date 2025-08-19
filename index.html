@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <!-- ============ CƠ BẢN & SEO ============ -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio | Tên của bạn</title>
+  <meta name="description" content="Portfolio cá nhân: giới thiệu, kỹ năng, dự án và liên hệ." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta property="og:title" content="Portfolio | Tên của bạn" />
+  <meta property="og:description" content="Giới thiệu, kỹ năng, dự án và liên hệ." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://picsum.photos/1200/630" />
+  <!-- <link rel="icon" href="/favicon.ico" />  -->
+
+  <!-- ============ CSS NỘI TUYẾN (1 FILE DUY NHẤT) ============ -->
+  <style>
+    :root{
+      --bg:#0b1220; --fg:#e5e7eb; --muted:#94a3b8; --brand:#0ea5e9; --brand-2:#38bdf8; --card:#111827; --ring:rgba(56,189,248,.45);
+      --light-bg:#ffffff; --light-fg:#0f172a; --light-muted:#64748b; --light-card:#f8fafc;
+      --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    /* Light mode (tự động nếu data-theme="light") */
+    [data-theme="light"]{--bg:var(--light-bg);--fg:var(--light-fg);--muted:var(--light-muted);--card:var(--light-card);}    
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--fg)}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    .btn{display:inline-flex;gap:8px;align-items:center;padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-weight:600;border:none;cursor:pointer;box-shadow:var(--shadow)}
+    .btn[aria-busy="true"]{opacity:.7;pointer-events:none}
+    .btn-ghost{padding:10px 16px;border:1px solid rgba(148,163,184,.3);border-radius:999px;backdrop-filter:blur(6px)}
+    .pill{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,.1);color:#7dd3fc;border:1px solid rgba(56,189,248,.25)}
+
+    /* ==== Header / Nav ==== */
+    header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.35);backdrop-filter:blur(12px);border-bottom:1px solid rgba(148,163,184,.15)}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .nav-links{display:flex;gap:12px;flex-wrap:wrap}
+    .nav-links a{padding:8px 12px;border-radius:10px}
+    .nav-links a.active,.nav-links a:hover{background:rgba(148,163,184,.15)}
+    .actions{display:flex;gap:10px}
+
+    /* ==== Hero ==== */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:54px 0}
+    .hero h1{font-size:clamp(28px,4vw,44px);line-height:1.2;margin:0 0 10px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .hero-card{background:linear-gradient(180deg,rgba(56,189,248,.15),transparent),var(--card);border:1px solid rgba(148,163,184,.15);padding:18px;border-radius:var(--radius)}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+
+    /* ==== Sections ==== */
+    section{padding:54px 0;border-top:1px dashed rgba(148,163,184,.2)}
+    h2{margin:0 0 18px;font-size:clamp(22px,3vw,30px)}
+    .muted{color:var(--muted)}
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+
+    /* ==== Cards ==== */
+    .card{background:var(--card);border:1px solid rgba(148,163,184,.15);border-radius:var(--radius);padding:18px;transition:.25s;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted)}
+
+    /* ==== Project thumbnail placeholder ==== */
+    .thumb{aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,rgba(56,189,248,.25),rgba(14,165,233,.15));border:1px solid rgba(56,189,248,.25);display:grid;place-items:center;font-weight:700;color:#7dd3fc}
+
+    /* ==== Skills ==== */
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+
+    /* ==== Contact ==== */
+    form{display:grid;gap:12px}
+    input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.25);background:transparent;color:inherit}
+    input:focus,textarea:focus{outline:none;box-shadow:0 0 0 6px var(--ring)}
+    textarea{min-height:140px;resize:vertical}
+    .note{font-size:14px;color:var(--muted)}
+
+    /* ==== Footer ==== */
+    footer{padding:30px 0;color:var(--muted);text-align:center;border-top:1px solid rgba(148,163,184,.15)}
+
+    /* ==== Responsive ==== */
+    @media (max-width:920px){.hero{grid-template-columns:1fr;}}
+    @media (max-width:640px){.grid.cols-3{grid-template-columns:1fr}.grid.cols-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#top" class="brand" aria-label="Trang chủ">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 6v12H4V9l8-6z" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>Tên của bạn</span>
+        </a>
+        <div class="nav-links" role="navigation">
+          <a href="#about">Giới thiệu</a>
+          <a href="#projects">Dự án</a>
+          <a href="#contact">Liên hệ</a>
+        </div>
+        <div class="actions">
+          <button id="themeBtn" class="btn-ghost" aria-label="Đổi giao diện" title="Đổi sáng/tối">🌓</button>
+          <a class="btn-ghost" href="#contact" aria-label="Tải CV">📄 CV</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Phần mở đầu">
+      <div>
+        <span class="pill">Xin chào 👋</span>
+        <h1>Tôi là <strong>Họ Tên</strong> — Frontend/Full‑stack developer.</h1>
+        <p>Tôi xây dựng web nhanh, đẹp, tối ưu hiệu năng. Dưới đây là một vài dự án tiêu biểu và cách bạn có thể liên hệ với tôi.</p>
+        <div class="badges">
+          <span class="pill">HTML • CSS • JS</span>
+          <span class="pill">React • Node</span>
+          <span class="pill">GIS • Data</span>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+          <a href="#projects" class="btn">Xem dự án</a>
+          <a href="#contact" class="btn-ghost">Liên hệ</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <img src="https://picsum.photos/800/600" alt="Ảnh minh họa" loading="lazy" style="border-radius:12px"/>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">👨‍💻 Giới thiệu</h2>
+      <p class="muted">Tóm tắt 2–3 câu về kinh nghiệm, lĩnh vực bạn làm tốt và thành tựu nổi bật. Ví dụ: 3+ năm kinh nghiệm làm web, thiên về hiệu năng và UX; từng triển khai hệ thống bản đồ/GIS, dữ liệu môi trường cho IWAT…</p>
+      <div style="margin-top:14px">
+        <div class="skills">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS / Tailwind</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">React / Vite</span>
+          <span class="pill">Node / Express</span>
+          <span class="pill">PostgreSQL</span>
+          <span class="pill">QGIS/ArcGIS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">🧩 Dự án tiêu biểu</h2>
+      <div class="grid cols-3" role="list">
+        <article class="card" role="listitem">
+          <div class="thumb">Dự án A</div>
+          <h3>Hệ thống bản đồ sông rạch</h3>
+          <p>Web hiển thị mạng lưới sông rạch (ĐBSCL), lọc theo tỉnh, export dữ liệu.</p>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <a class="btn-ghost" href="#">Demo</a>
+            <a class="btn-ghost" href="#">Source</a>
+          </div>
+        </article>
+        <article class="card" role="listitem">
+          <div class="thumb">Dự án B</div>
+          <h3>Dashboard WQI</h3>
+          <p>Phân tích chất lượng nước theo TCVN, biểu đồ tương tác, tải báo cáo PDF.</p>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <a class="btn-ghost" href="#">Demo</a>
+            <a class="btn-ghost" href="#">Source</a>
+          </div>
+        </article>
+        <article class="card" role="listitem">
+          <div class="thumb">Dự án C</div>
+          <h3>Landing bán loa</h3>
+          <p>Trang giới thiệu JBL mini: gallery, form đặt hàng, tối ưu Core Web Vitals.</p>
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <a class="btn-ghost" href="#">Demo</a>
+            <a class="btn-ghost" href="#">Source</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">✉️ Liên hệ</h2>
+      <!--
+        FORM hoạt động 100% trên static hosting:
+        - Netlify: thêm attribute netlify để tự xử lý form.
+        - GitHub Pages: bạn có thể dùng Formspree (thay action) hoặc Google Forms.
+      -->
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <p style="display:none">
+          <label>Don’t fill this out if you're human: <input name="bot-field" /></label>
+        </p>
+        <div class="grid cols-2">
+          <label>
+            Họ tên
+            <input name="name" placeholder="Nguyễn Văn A" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" placeholder="ban@vidu.com" required />
+          </label>
+        </div>
+        <label>
+          Nội dung
+          <textarea name="message" placeholder="Mình muốn trao đổi dự án…" required></textarea>
+        </label>
+        <div style="display:flex;gap:12px;align-items:center">
+          <button class="btn" type="submit">Gửi</button>
+          <span class="note">Hoặc email trực tiếp: <a href="mailto:you@example.com">you@example.com</a></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> • Tên của bạn • <a href="#top">Lên đầu trang ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ JS: Tối thiểu & Hữu ích ============ -->
+  <script>
+    // Năm hiện tại
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Giao diện sáng/tối (lưu vào localStorage)
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('theme');
+    if(savedTheme){
+      root.setAttribute('data-theme', savedTheme);
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches){
+      root.setAttribute('data-theme','light');
+    }
+    themeBtn.addEventListener('click', ()=>{
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      if(next==='dark') root.removeAttribute('data-theme'); else root.setAttribute('data-theme','light');
+      localStorage.setItem('theme', next);
+    });
+
+    // Nav: highlight link theo section đang xem
+    const links=[...document.querySelectorAll('.nav-links a')];
+    const ids=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const obs=new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        const id='#'+e.target.id; const link=links.find(a=>a.getAttribute('href')===id);
+        if(link){ link.classList.toggle('active', e.isIntersecting); }
+      });
+    },{threshold:.3,rootMargin:'-10% 0px -70% 0px'});
+    ids.forEach(el=>obs.observe(el));
+
+    // Submit form có loading state (nếu deploy Netlify/Formspree)
+    const form=document.querySelector('form');
+    if(form){
+      form.addEventListener('submit', (ev)=>{
+        const btn=form.querySelector('button[type="submit"]');
+        btn.setAttribute('aria-busy','true');
+        setTimeout(()=>btn.removeAttribute('aria-busy'), 1500);
+      });
+    }
+  </script>
+</body>
+</html>
